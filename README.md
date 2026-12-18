@@ -54,12 +54,23 @@ IKEA STYRBAR remotes control motorised shutters in the living room, kids room, a
 
 ### 🎵 Morning Routine
 Living room radio starts automatically when morning lights turn on.
+Both soundbar and fallback speaker use the current Evropa 2 directory entry;
+if Radio Browser reports "Station does not exist", verify its saved station UUID
+rather than changing the playback action format or assuming the stream is down.
+The automation retains 50 traces so daytime light changes do not immediately
+overwrite evidence from a failed morning run.
 
 ### 🧹 Vacuum
-Robot vacuum triggered automatically when the house is empty in the morning.
+Robot vacuum starts when either Person leaves home and both people are away,
+on weekdays between 06:45 and 09:00. Unknown or unavailable presence prevents
+cleaning; changing phones does not require replacing automation device IDs.
 
 ### 🎄 Seasonal
 Christmas indoor and outdoor lights on/off schedules (disabled when not in use).
+The indoor schedules target the living-room Zigbee plug and LEDVANCE plug:
+on at 06:30/17:00, off at 08:00/23:00. The Zigbee plug remains usable while
+Tuya Local is disabled; LEDVANCE requires its integration to be repaired and
+re-enabled. Missing targets are reported by HA rather than silently ignored.
 
 ---
 
@@ -140,6 +151,9 @@ pre-commit run --files configuration.yaml lovelace-domov.yaml
 # Run yamllint standalone
 pip install yamllint
 yamllint -c .yamllint .
+
+# Focused automation regression checks (requires PyYAML and Jinja2)
+python -m unittest discover -s .github/tests
 ```
 
 Pre-commit hooks (`.pre-commit-config.yaml`):

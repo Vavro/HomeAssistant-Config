@@ -36,9 +36,16 @@ views:
             name: Outer
           - entity: light.living_room_main_light_inner_light
             name: Inner
-          - entity: switch.living_room_smart_socket_on_off
         title: Living room main light outer
         show_header_toggle: false
+      - type: entities
+        title: Indoor Christmas lights
+        show_header_toggle: false
+        entities:
+          - entity: switch.living_room_smart_socket_on_off
+            name: Zigbee plug
+          - entity: switch.ledvance_energy_monitoring_smart_plug
+            name: LEDVANCE plug
       - type: media-control
         entity: media_player.tv_samsung_q80_series_65
       - type: media-control
@@ -51,8 +58,8 @@ views:
         cards:
           - type: entities
             entities:
-              - switch.living_room_soundbar_bass_boost
-              - switch.living_room_soundbar_night_mode
+              - switch.living_room_soundbar_bassmode
+              - switch.living_room_soundbar_nightmode
               - switch.living_room_soundbar_voice_amplifier
           - type: media-control
             entity: media_player.living_room_soundbar
@@ -91,6 +98,7 @@ views:
               - select.q8_max_selected_map
               - sensor.q8_max_battery
               - binary_sensor.q8_max_charging
+              - switch.q8_max_dock_dust_emptying
               - sensor.q8_max_last_clean_begin
               - sensor.q8_max_last_clean_end
           - type: picture
@@ -172,8 +180,6 @@ views:
           - cover.loznice_satna
   - icon: mdi:stairs
     badges:
-      - type: entity
-        entity: switch.eldes_alarm_pre_release
       - type: entity
         entity: person.petr_vavro
       - type: entity
@@ -300,6 +306,16 @@ views:
         entities:
           - switch.attic_switch
           - switch.garage_switch
+      - type: entities
+        title: Garage smart socket
+        show_header_toggle: false
+        entities:
+          - entity: switch.garage_smart_socket
+            name: Socket
+          - entity: sensor.garage_smart_socket_power
+            name: Power
+          - entity: sensor.garage_smart_socket_summation_delivered
+            name: Energy
       - type: entities
         entities:
           - switch.cerpadlo
@@ -651,6 +667,14 @@ views:
           - type: entities
             title: Service Schedule
             entities:
+              - entity: binary_sensor.outdoor_530d_xdrive_service_due
+                name: Service Due
+              - entity: sensor.outdoor_530d_xdrive_service_engine_oil
+                name: Engine Oil
+              - entity: sensor.outdoor_530d_xdrive_service_brake_fluid
+                name: Brake Fluid
+              - entity: sensor.outdoor_530d_xdrive_service_vehicle_check
+                name: Vehicle Check
               - entity: sensor.530d_xdrive_service_distance_to_next_service
                 name: Distance to Service
               - entity: sensor.530d_xdrive_service_inspection_time_threshold
@@ -716,13 +740,7 @@ views:
           - switch.bathroom_hot_water_circulation_2
           - light.tasmota_toilet_light
         title: Vypínač
-      - type: picture-elements
-        elements:
-          - type: state-badge
-            entity: binary_sensor.clt_l29_is_charging
-            style:
-              top: 32%
-              left: 40%
+      - type: picture
         image: /local/images/Ground-Floorplan.png
       - type: entities
         entities:

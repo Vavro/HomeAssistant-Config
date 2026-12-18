@@ -15,6 +15,45 @@ When an HA update, integration update, or blueprint change breaks something:
 
 ## Log
 
+### December 2026 — Stale automation device and station references
+
+**Morning vacuum:** Deleted phone-device references prevented the automation
+from loading. Its cleaning button also referenced an outdated device. The
+configuration now uses the two existing Person entities for departures and
+`button.q8_max_full_cleaning` for the action. Both people must have known,
+non-home states; weekday/time and already-cleaning guards are preserved.
+
+**Indoor Christmas lights:** Both schedules used the absent
+`switch.kids_room_bottom_bed_socket_on_off`, although its saved device now
+exposes `switch.living_room_smart_socket_on_off`. Traces reported "finished"
+while HA logged a missing target. The schedules now explicitly target the
+current Zigbee entity and the LEDVANCE plug. LEDVANCE remains unavailable
+until its Tuya Local connection is repaired; it must not be blindly
+re-enabled after previously blocking startup.
+
+**Morning radio:** Radio Browser no longer contains station UUID
+`1b568695-9ce7-493d-ba72-d9b3d5e0a364`, matching the reported
+"Station does not exist" error. Both playback paths now use
+`7cf86499-d207-4522-bb8a-0b5a25f8bb73` (Evropa 2 - Actve). The directory
+entry and MP3 stream response were checked without starting playback.
+The nested `data.media` format is valid on HA 2026.12; changing that schema
+would not address this failure. Playback conditions, fallback and stop
+automation are unchanged; 50 traces are retained for subsequent diagnosis.
+
+### December 2026 — Dashboard resources and Zigbee OTA migration
+
+Marketplace reports legacy `/hacsfiles/` resources as a Repair. Use the
+corresponding `/local/community/` URLs after confirming the downloaded JS
+files exist and return HTTP 200.
+
+Zigpy's deprecated OTA provider booleans generated warnings and duplicate
+Ledvance/Sonoff providers. The configuration now adds IKEA through
+`extra_providers`, retaining the default providers. The obsolete,
+ignored `otau_directory` key was removed; this does not enable local
+firmware flashing.
+
+---
+
 ### HA 2026.3 — Light `color_temp` attributes removed
 
 **Affected:** All remotes using `light_new.yaml` hook blueprint (brightness/colour temperature stepping)

@@ -5,7 +5,6 @@ views:
       - type: map
         entities:
           - entity: person.petr_vavro
-          - entity: device_tracker.530d_xdrive
           - entity: device_tracker.530d_xdrive_location
         theme_mode: auto
         hours_to_show: 24

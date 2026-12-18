@@ -216,10 +216,11 @@
     at: '17:00:00'
   condition: []
   action:
-  - type: turn_on
-    device_id: e6e5aaa36a8b8d89a33d10cb7a134be2
-    entity_id: switch.kids_room_bottom_bed_socket_on_off
-    domain: switch
+  - action: switch.turn_on
+    target:
+      entity_id:
+      - switch.living_room_smart_socket_on_off
+      - switch.ledvance_energy_monitoring_smart_plug
   mode: single
 - id: '1669753360819'
   alias: Christmas Indoor Lights Off
@@ -231,10 +232,11 @@
     at: '23:00:00'
   condition: []
   action:
-  - type: turn_off
-    device_id: e6e5aaa36a8b8d89a33d10cb7a134be2
-    entity_id: switch.kids_room_bottom_bed_socket_on_off
-    domain: switch
+  - action: switch.turn_off
+    target:
+      entity_id:
+      - switch.living_room_smart_socket_on_off
+      - switch.ledvance_energy_monitoring_smart_plug
   mode: single
 - id: '1681811535955'
   alias: Staircase switch controll
@@ -641,6 +643,8 @@
 - id: '1728585593651'
   alias: Living Room Morning Radio when lights turn on
   description: ''
+  trace:
+    stored_traces: 50
   triggers:
   - type: turned_on
     device_id: 58ea5f112bb39d970ec7559b6bf6295d
@@ -703,7 +707,7 @@
       entity_id: media_player.living_room_soundbar
     data:
       media:
-        media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
+        media_content_id: media-source://radio_browser/7cf86499-d207-4522-bb8a-0b5a25f8bb73
         media_content_type: audio/mpeg
         metadata:
           title: Evropa 2 - Radio
@@ -731,7 +735,7 @@
         entity_id: media_player.living_room_speaker
       data:
         media:
-          media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
+          media_content_id: media-source://radio_browser/7cf86499-d207-4522-bb8a-0b5a25f8bb73
           media_content_type: audio/mpeg
           metadata:
             title: Evropa 2 - Radio
@@ -802,35 +806,17 @@
   alias: Vacuum when we leave in the morning
   description: ''
   triggers:
-  - device_id: 0aaed5045a38a1739b8464e215444760
-    domain: device_tracker
-    entity_id: 1b083b3bf611cad1bcf6a427f74b0731
-    type: leaves
-    trigger: device
-    zone: zone.home
-  - device_id: aeecd0453141e56f053d62423e7a004d
-    domain: device_tracker
-    entity_id: 1315f7b56b5745aedc0917aac950294c
-    type: leaves
-    trigger: device
-    zone: zone.home
-  - device_id: ce81e880283d360722860d359c76cfaf
-    domain: device_tracker
-    entity_id: 6a45a50c308f437854534adfac7fde74
-    type: leaves
-    trigger: device
-    zone: zone.home
+  - trigger: state
+    entity_id:
+    - person.petr_vavro
+    - person.hanka
+    from: home
   conditions:
-  - condition: device
-    device_id: 0aaed5045a38a1739b8464e215444760
-    domain: device_tracker
-    entity_id: 1b083b3bf611cad1bcf6a427f74b0731
-    type: is_not_home
-  - condition: device
-    device_id: aeecd0453141e56f053d62423e7a004d
-    domain: device_tracker
-    entity_id: 1315f7b56b5745aedc0917aac950294c
-    type: is_not_home
+  - condition: template
+    value_template: >-
+      {{ has_value('person.petr_vavro') and has_value('person.hanka')
+         and not is_state('person.petr_vavro', 'home')
+         and not is_state('person.hanka', 'home') }}
   - condition: time
     after: 06:45:00
     before: 09:00:00
@@ -846,10 +832,9 @@
       entity_id: vacuum.q8_max
       state: cleaning
   actions:
-  - device_id: c7c734227ef404fb8341bef41dc72543
-    domain: button
-    entity_id: 49ba2d7651ddc67bae52a796f6843182
-    type: press
+  - action: button.press
+    target:
+      entity_id: button.q8_max_full_cleaning
   mode: single
 - id: '1785081863328'
   alias: Kids room main light controller hook
