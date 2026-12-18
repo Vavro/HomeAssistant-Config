@@ -1,0 +1,39 @@
+CREATE DATABASE "homeassistant" WITH DURATION 30d REPLICATION 1 SHARD DURATION 1d NAME "autogen";
+CREATE RETENTION POLICY "rp_5m" ON "homeassistant" DURATION 52w REPLICATION 1 SHARD DURATION 7d;
+CREATE RETENTION POLICY "rp_10m" ON "homeassistant" DURATION INF REPLICATION 1 SHARD DURATION 7d;
+
+CREATE CONTINUOUS QUERY "cq_5m" ON "homeassistant"
+RESAMPLE EVERY 5m FOR 1h
+BEGIN
+  SELECT mean(*) INTO "homeassistant"."rp_5m".:MEASUREMENT
+  FROM "homeassistant"."autogen"./.*/
+  GROUP BY time(5m), *
+END;
+
+CREATE CONTINUOUS QUERY "cq_10m" ON "homeassistant"
+RESAMPLE EVERY 10m FOR 2h
+BEGIN
+  SELECT mean(*) INTO "homeassistant"."rp_10m".:MEASUREMENT
+  FROM "homeassistant"."autogen"./.*/
+  GROUP BY time(10m), *
+END;
+
+CREATE DATABASE "glances" WITH DURATION 30d REPLICATION 1 SHARD DURATION 1d NAME "autogen";
+CREATE RETENTION POLICY "rp_5m" ON "glances" DURATION 52w REPLICATION 1 SHARD DURATION 7d;
+CREATE RETENTION POLICY "rp_10m" ON "glances" DURATION INF REPLICATION 1 SHARD DURATION 7d;
+
+CREATE CONTINUOUS QUERY "cq_5m" ON "glances"
+RESAMPLE EVERY 5m FOR 1h
+BEGIN
+  SELECT mean(*) INTO "glances"."rp_5m".:MEASUREMENT
+  FROM "glances"."autogen"./.*/
+  GROUP BY time(5m), *
+END;
+
+CREATE CONTINUOUS QUERY "cq_10m" ON "glances"
+RESAMPLE EVERY 10m FOR 2h
+BEGIN
+  SELECT mean(*) INTO "glances"."rp_10m".:MEASUREMENT
+  FROM "glances"."autogen"./.*/
+  GROUP BY time(10m), *
+END;

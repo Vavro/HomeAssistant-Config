@@ -23,7 +23,7 @@ Personal [Home Assistant](https://www.home-assistant.io/) setup running on **HA 
 | Integration | Purpose |
 |-------------|---------|
 | **ZHA** | All Zigbee devices (lights, remotes, shutters) with automatic OTA firmware updates via IKEA/Ledvance/Sonoff providers |
-| **InfluxDB** | Long-term state history for dashboards and analysis |
+| **InfluxDB** | [Tiered metrics archive](docs/influxdb.md): raw 30 days, 5-minute means 52 weeks, 10-minute means indefinitely |
 | **Glances** | HA host system monitoring (CPU, RAM, disk) |
 | **Samsung Soundbar** | Media player control in the living room |
 | **Google TTS** | Text-to-speech announcements |
