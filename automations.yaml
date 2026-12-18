@@ -99,42 +99,44 @@
 - id: '1606518609870'
   alias: House Christmas lights On
   description: ''
-  trigger:
-  - platform: sun
-    event: sunset
+  triggers:
+  - event: sunset
     offset: -00:30
-  - platform: time
-    at: 05:30:00
-  condition: []
-  action:
+    trigger: sun
+  - at: 05:30:00
+    trigger: time
+  conditions: []
+  actions:
   - type: turn_on
-    device_id: e9638f992abd9c2b0f31f001d924cf03
+    device_id: ef93c27abb54b1331c844f402c2bc2ee
     entity_id: switch.attic_switch
     domain: switch
-  - type: turn_on
-    device_id: 0154c852dbaae522ee7d08d9f5039b77
-    entity_id: switch.garage_switch
-    domain: switch
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      area_id: garage
+    data: {}
   mode: single
 - id: '1606518676277'
   alias: House Christmas lights Off
   description: ''
-  trigger:
-  - platform: sun
-    event: sunrise
+  triggers:
+  - event: sunrise
     offset: '+1:00'
-  - platform: time
-    at: 00:00:00
-  condition: []
-  action:
+    trigger: sun
+  - at: 00:00:00
+    trigger: time
+  conditions: []
+  actions:
   - type: turn_off
-    device_id: e9638f992abd9c2b0f31f001d924cf03
+    device_id: ef93c27abb54b1331c844f402c2bc2ee
     entity_id: switch.attic_switch
     domain: switch
-  - type: turn_off
-    device_id: 0154c852dbaae522ee7d08d9f5039b77
-    entity_id: switch.garage_switch
-    domain: switch
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      area_id: garage
+    data: {}
   mode: single
 - id: '1641845246827'
   alias: Trigger on entry hall light by motion
@@ -181,11 +183,11 @@
 - id: '1654283508146'
   alias: Turn on water pump for regular irrigation
   description: ''
-  trigger:
-  - platform: time
-    at: 04:00:00
-  condition: []
-  action:
+  triggers:
+  - at: 03:57:00
+    trigger: time
+  conditions: []
+  actions:
   - type: turn_on
     device_id: a4e0910234c25731e5ae8600350f1554
     entity_id: switch.cerpadlo
@@ -684,10 +686,15 @@
       domain: media_player
       entity_id: f24e24c6be67eedf11915c554bd13048
       type: is_playing
+    - condition: device
+      device_id: 7cdc34d41adb8dcdb77274a3e9256ec4
+      domain: media_player
+      entity_id: c5eb843b4279a1609256d937e9094234
+      type: is_playing
   actions:
   - action: media_player.volume_set
     data:
-      volume_level: 0.3
+      volume_level: 0.4
     target:
       entity_id: media_player.living_room_soundbar
     continue_on_error: true
@@ -695,15 +702,17 @@
     target:
       entity_id: media_player.living_room_soundbar
     data:
-      media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
-      media_content_type: audio/mpeg
-    metadata:
-      title: Evropa 2 - Radio
-      thumbnail: https://m.actve.net/e2/favicon/apple-touch-icon.png
-      media_class: music
+      media:
+        media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
+        media_content_type: audio/mpeg
+        metadata:
+          title: Evropa 2 - Radio
+          thumbnail: https://m.actve.net/e2/favicon/apple-touch-icon.png
+          media_class: music
     continue_on_error: true
-  - wait_template: "{{ is_state('media_player.living_room_soundbar', 'playing') }}"
-    timeout: "00:00:15"
+  - wait_template: '{{ is_state(''media_player.living_room_soundbar'', ''playing'')
+      }}'
+    timeout: 00:00:15
     continue_on_timeout: true
   - if:
     - condition: not
@@ -721,27 +730,27 @@
       target:
         entity_id: media_player.living_room_speaker
       data:
-        media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
-        media_content_type: audio/mpeg
-      metadata:
-        title: Evropa 2 - Radio
-        thumbnail: https://m.actve.net/e2/favicon/apple-touch-icon.png
-        media_class: music
-        children_media_class:
-        navigateIds:
-        - {}
-        - media_content_type: app
-          media_content_id: media-source://radio_browser
-        - media_content_type: music
-          media_content_id: media-source://radio_browser/country/CZ
+        media:
+          media_content_id: media-source://radio_browser/1b568695-9ce7-493d-ba72-d9b3d5e0a364
+          media_content_type: audio/mpeg
+          metadata:
+            title: Evropa 2 - Radio
+            thumbnail: https://m.actve.net/e2/favicon/apple-touch-icon.png
+            media_class: music
+            children_media_class:
+            navigateIds:
+            - {}
+            - media_content_type: app
+              media_content_id: media-source://radio_browser
+            - media_content_type: music
+              media_content_id: media-source://radio_browser/country/CZ
   mode: single
 - id: '1744089600000'
   alias: Stop morning radio after 2 hours
-  description: >-
-    Auto-stop morning radio to prevent Music Assistant AirPlay from running
-    indefinitely (see issue #25). Triggers when the morning radio automation
-    fires, waits 2 hours, then stops players only if still playing radio
-    (won't mute the TV).
+  description: 'Auto-stop morning radio to prevent Music Assistant AirPlay from running
+    indefinitely (see issue #25). Triggers when the morning radio automation fires,
+    waits 2 hours, then stops players only if still playing radio (won''t mute the
+    TV).'
   triggers:
   - trigger: state
     entity_id: automation.morning_radio_when_lights_turn_on
@@ -753,18 +762,16 @@
       seconds: 0
   - if:
     - condition: template
-      value_template: >-
-        {{ state_attr('media_player.living_room_soundbar',
-        'media_title') | default('', true) == 'Evropa 2' }}
+      value_template: '{{ state_attr(''media_player.living_room_soundbar'', ''media_title'')
+        | default('''', true) == ''Evropa 2'' }}'
     then:
     - action: media_player.media_stop
       target:
         entity_id: media_player.living_room_soundbar
   - if:
     - condition: template
-      value_template: >-
-        {{ state_attr('media_player.living_room_speaker',
-        'media_title') | default('', true) == 'Evropa 2' }}
+      value_template: '{{ state_attr(''media_player.living_room_speaker'', ''media_title'')
+        | default('''', true) == ''Evropa 2'' }}'
     then:
     - action: media_player.media_stop
       target:
@@ -844,3 +851,25 @@
     entity_id: 49ba2d7651ddc67bae52a796f6843182
     type: press
   mode: single
+- id: '1785081863328'
+  alias: Kids room main light controller hook
+  description: ''
+  use_blueprint:
+    path: EPMatt/light_new.yaml
+    input:
+      controller_device: 01fa3a12d1da4e917682890791a1ab56
+      controller_model: IKEA E2001/E2002 STYRBAR Remote control
+      light: light.kids_room_main_light
+- id: '1785082010361'
+  alias: Kids room main light controller
+  description: ''
+  use_blueprint:
+    path: EPMatt/ikea_e2001_e2002_new.yaml
+    input:
+      integration: ZHA
+      controller_device: 01fa3a12d1da4e917682890791a1ab56
+      helper_last_controller_event: input_text.kids_room_main_light_controller_helper
+      action_button_up_double: []
+      button_up_double_press: true
+      button_down_double_press: true
+      helper_debounce_delay: 75
