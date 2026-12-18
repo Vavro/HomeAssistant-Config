@@ -33,13 +33,13 @@ lovelace:
   resources:
     - url: /cardata/bmw-cardata-vehicle-card.js
       type: module
-    - url: /hacsfiles/apexcharts-card/apexcharts-card.js
+    - url: /local/community/apexcharts-card/apexcharts-card.js
       type: module
-    - url: /hacsfiles/flex-table-card/flex-table-card.js
+    - url: /local/community/flex-table-card/flex-table-card.js
       type: module
-    - url: /hacsfiles/lovelace-template-entity-row/template-entity-row.js
+    - url: /local/community/lovelace-template-entity-row/template-entity-row.js
       type: module
-    - url: /hacsfiles/lovelace-card-mod/card-mod.js
+    - url: /local/community/lovelace-card-mod/card-mod.js
       type: module
   dashboards:
     yaml-domov:
@@ -65,13 +65,9 @@ lovelace:
 zha:
   zigpy_config:
     ota:
-      otau_directory: /config/zigpy_ota
-      ikea_provider: true
-      inovelli_provider: false
-      ledvance_provider: true
-      salus_provider: false
-      sonoff_provider: true
-      thirdreality_provider: false
+      # Ledvance and Sonoff are default providers.
+      extra_providers:
+        - type: ikea
 
 # samsung_soundbar: disabled temporarily — broken on HA 2026.3 (SUPPORT_PAUSE removed)
 # TODO: fix media_player.py or wait for upstream update
